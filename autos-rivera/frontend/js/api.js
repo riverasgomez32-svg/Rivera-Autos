@@ -1,10 +1,9 @@
 const ES_LOCAL =
   window.location.hostname === "localhost" ||
   window.location.hostname === "127.0.0.1";
-
 const API_BASE_URL = ES_LOCAL
   ? "http://localhost:3000/api"
-  : "https://TU-BACKEND.onrender.com/api";
+  : "https://rivera-autos.onrender.com/api";
 const AutosAPI = {
   async obtenerAutos() {
     const res = await fetch(`${API_BASE_URL}/autos`);
