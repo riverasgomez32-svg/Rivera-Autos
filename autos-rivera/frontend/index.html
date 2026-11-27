@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Autos Rivera — Catálogo, Cotizador y Citas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="encabezado-sitio">
+    <button type="button" id="btnMenuHamburguesa" class="btn-hamburguesa" aria-label="Abrir menú" aria-expanded="false">
+      ☰
+    </button>
+
+    <div class="encabezado-centro">
+      <h1>AUTOS RIVERA</h1>
+      <p class="subtitulo-sitio">Catálogo de vehículos semi-nuevos, clásicos y proyectos especiales</p>
+    </div>
+
+    <div class="barra-sesion-header">
+      <span id="badgeRolActual" class="badge-rol">Invitado</span>
+      <button type="button" id="btnAbrirLoginHeader" class="btn-secundario btn-sm">Iniciar sesión</button>
+      <button type="button" id="btnCerrarSesionHeader" class="btn-secundario btn-sm oculto">Salir</button>
+    </div>
+  </header>
+
+  <!-- Menú lateral desplegable de 3 líneas -->
+  <aside id="menuLateral" class="menu-lateral" aria-hidden="true">
+    <div class="menu-lateral-cabecera">
+      <strong>NAVEGACIÓN</strong>
+      <button type="button" id="btnCerrarMenuLateral" class="btn-cerrar-simple" aria-label="Cerrar menú">✕</button>
+    </div>
+    <nav class="menu-lateral-links">
+      <button type="button" class="nav-item activa" data-vista="inicio">Inicio</button>
+      <button type="button" class="nav-item" data-vista="catalogo">Catálogo de autos</button>
+      <button type="button" class="nav-item" data-vista="cotizador">Cotizador avanzado</button>
+<button type="button" class="nav-item" id="navItemAcceso" data-vista="acceso">Iniciar sesión / Registro</button>      <button type="button" class="nav-item oculto" id="navItemAdmin" data-vista="admin">Panel Admin (Estatus / Baja)</button>
+    </nav>
+    <div class="menu-lateral-pie">
+      <p><strong>Horario de citas:</strong></p>
+      <p>Lun–Vie: 09:00 a 18:00 hrs</p>
+      <p>Sábados: 07:00 a 13:00 hrs</p>
+    </div>
+  </aside>
+  <div id="backdropMenu" class="backdrop-menu"></div>
+
+  <main class="contenedor-principal">
+    <!-- VISTA 1: INICIO -->
+    <section id="vistaInicio" class="vista-seccion activa">
+      <div class="tarjeta-hero">
+        <h2>Bienvenido a Autos Rivera</h2>
+        <p>
+          Consulta nuestro inventario seleccionado de vehículos semi-nuevos, clásicos y proyectos especiales,
+          revisa su ficha técnica con placa y verificación, calcula planes de pago y agenda tu cita presencial o por llamada.
+        </p>
+        <div class="acciones-ficha">
+          <button type="button" class="btn-principal" id="btnIrCatalogoDesdeInicio">Explorar catálogo</button>
+          <button type="button" class="btn-secundario" id="btnIrCotizadorDesdeInicio">Ir al cotizador</button>
+          <button type="button" class="btn-secundario" id="btnIrLoginDesdeInicio">Iniciar sesión</button>
+        </div>
+      </div>
+
+      <div class="grid-resumen-inicio">
+        <article class="caja-info">
+          <h3>Ficha y Dictamen Listos</h3>
+          <p>Cada unidad cuenta con número de placa y datos de verificación asignados para agilizar tu consulta. Las dudas específicas se resuelven directamente en la reunión.</p>
+        </article>
+        <article class="caja-info">
+          <h3>Agenda Controlada</h3>
+          <p>Citas disponibles de lunes a viernes de 09:00 a 18:00 hrs y sábados de 07:00 a 13:00 hrs, con aviso inmediato ante cancelaciones.</p>
+        </article>
+        <article class="caja-info">
+          <h3>Métodos de Pago y Financiación</h3>
+          <p>Contado, transferencia, apartado y simulación de financiamiento con enganche y mensualidades estimadas en nuestro cotizador.</p>
+        </article>
+      </div>
+
+      <!-- Ubicación y Mapa -->
+      <section class="panel-ubicacion" aria-label="Ubicación del lote">
+        <div class="ubicacion-encabezado">
+          <div>
+            <h3>Ubicación y Llegada</h3>
+            <p id="textoDireccionLote" class="ficha-sub">Manzana 021, Potrero Chico, 55119 Ecatepec de Morelos, Estado de México</p>
+          </div>
+          <div class="acciones-ficha">
+            <a id="linkGoogleMaps" class="btn-principal btn-sm" href="https://maps.app.goo.gl/tbRsoXCFCJnPHdpr5" target="_blank" rel="noopener">
+              Abrir en Google Maps
+            </a>
+            <a id="linkWaze" class="btn-secundario btn-sm" href="https://waze.com/ul?q=RIVERA%20AUTOS%20Potrero%20Chico%20Ecatepec%20de%20Morelos&ll=19.5770855,-99.0239563&navigate=yes" target="_blank" rel="noopener">
+              Abrir en Waze
+            </a>
+          </div>
+        </div>
+        <div class="mapa-contenedor">
+          <iframe
+            id="iframeMapaUbicacion"
+            title="Mapa de ubicación Autos Rivera"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=RIVERA+AUTOS,+Manzana+021,+Potrero+Chico,+55119+Ecatepec+de+Morelos&z=17&output=embed">
+          </iframe>
+        </div>
+      </section>
+    </section>
+
+    <!-- VISTA 2: CATÁLOGO -->
+    <section id="vistaCatalogo" class="vista-seccion">
+      <div class="panel-filtros" aria-label="Filtros de vehículos">
+        <div class="fila-filtros">
+          <div class="campo-filtro">
+            <label for="filtroMarca">MARCA</label>
+            <select id="filtroMarca">
+              <option value="todos">Todas las marcas</option>
+              <option value="Ford">Ford</option>
+              <option value="Volkswagen">Volkswagen</option>
+              <option value="Chevrolet">Chevrolet</option>
+              <option value="Nissan">Nissan</option>
+              <option value="Honda">Honda</option>
+              <option value="Toyota">Toyota</option>
+              <option value="Mazda">Mazda</option>
+              <option value="BMW">BMW</option>
+              <option value="Audi">Audi</option>
+              <option value="Hyundai">Hyundai</option>
+              <option value="Kia">Kia</option>
+              <option value="Seat">Seat</option>
+              <option value="Jeep">Jeep</option>
+            </select>
+          </div>
+
+          <div class="campo-filtro">
+            <label for="filtroTipo">TIPO DE VEHÍCULO</label>
+            <select id="filtroTipo">
+              <option value="todos">Todos los tipos</option>
+              <option value="Sedán">Sedán</option>
+              <option value="Hatchback">Hatchback</option>
+              <option value="SUV">SUV</option>
+              <option value="Coupé">Coupé</option>
+              <option value="Clásico">Clásico</option>
+              <option value="Camioneta">Camioneta / Pickup</option>
+            </select>
+          </div>
+
+          <div class="campo-filtro">
+            <label for="filtroRango">RANGO DE PRECIO</label>
+            <select id="filtroRango">
+              <option value="todos">Cualquier precio</option>
+              <option value="0-150000">Hasta $150,000</option>
+              <option value="150001-300000">$150,001 - $300,000</option>
+              <option value="300001-600000">$300,001 - $600,000</option>
+              <option value="600001-99999999">Más de $600,000</option>
+            </select>
+          </div>
+
+          <div class="campo-filtro">
+            <label for="filtroTransmision">TRANSMISIÓN</label>
+            <select id="filtroTransmision">
+              <option value="todos">Todas</option>
+              <option value="Manual">Manual</option>
+              <option value="Automática">Automática</option>
+            </select>
+          </div>
+
+          <div class="campo-filtro">
+            <label for="buscadorAuto">BUSCAR</label>
+            <input type="search" id="buscadorAuto" placeholder="Modelo, año, motor, placa...">
+          </div>
+
+          <div class="campo-filtro accion-limpiar">
+  <button type="button" id="btnSoloFavoritos" class="btn-secundario">FAVORITOS (0)</button>
+  <button type="button" id="btnLimpiarFiltros" class="btn-secundario">LIMPIAR FILTROS</button>
+</div>
+        </div>
+
+        <p id="contadorAutos" class="contador-autos">Cargando vehículos...</p>
+        <section id="gridAutos" class="grid-autos" aria-live="polite">
+          <p>Cargando vehículos...</p>
+        </section>
+      </div>
+    </section>
+
+    <!-- VISTA 3: COTIZADOR AVANZADO -->
+    <section id="vistaCotizador" class="vista-seccion">
+      <div class="panel-filtros">
+        <h2>Cotizador Avanzado y Métodos de Pago</h2>
+        <p class="ficha-sub" style="margin-bottom:1.25rem;">
+          Simula pagos mensuales, enganche y opciones de pago/financiación para cualquier unidad del catálogo.
+        </p>
+
+        <div class="grid-cotizador">
+          <form id="formCotizadorAvanzado" class="form-cita">
+            <div class="campo-grupo">
+              <label for="cotAutoSelect">Vehículo a cotizar</label>
+              <select id="cotAutoSelect"></select>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="cotMetodoPago">Método de pago / financiación</label>
+              <select id="cotMetodoPago">
+                <option value="financiamiento">Crédito / Financiamiento automotriz</option>
+                <option value="contado">Pago de contado (transferencia / SPEI)</option>
+                <option value="apartado_plan">Apartado + liquidación programada</option>
+              </select>
+            </div>
+
+            <div class="fila-dos">
+              <div class="campo-grupo">
+                <label for="cotEnganchePct">Enganche (%)</label>
+                <input type="number" id="cotEnganchePct" min="0" max="90" step="5" value="25">
+              </div>
+              <div class="campo-grupo">
+                <label for="cotPlazoMeses">Plazo (meses)</label>
+                <select id="cotPlazoMeses">
+                  <option value="12">12 meses</option>
+                  <option value="24">24 meses</option>
+                  <option value="36" selected>36 meses</option>
+                  <option value="48">48 meses</option>
+                  <option value="60">60 meses</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="cotTasaAnual">Tasa anual estimada (%)</label>
+              <input type="number" id="cotTasaAnual" min="0" max="35" step="0.5" value="14.5">
+            </div>
+
+<div class="acciones-ficha">
+  <button type="submit" class="btn-principal">Calcular Cotización</button>
+  <button type="button" id="btnGuardarCotizacion" class="btn-secundario">Guardar Cotización</button>
+</div>
+
+<div id="contenedorCotizacionesGuardadas" class="bloque-documento" style="margin-top:1.25rem;">
+  <h4>Cotizaciones Guardadas</h4>
+  <p class="ficha-sub" id="listaCotizacionesVacia">Aún no has guardado cotizaciones.</p>
+  <div id="listaCotizacionesGuardadas"></div>
+</div>
+</form>
+
+          <div id="resultadoCotizador" class="bloque-documento"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 4: INICIO DE SESIÓN Y REGISTRO -->
+    <section id="vistaAcceso" class="vista-seccion">
+      <div class="panel-filtros">
+        <div class="grid-acceso">
+          <form id="formLoginSimple" class="form-cita">
+  <h2>Iniciar Sesión</h2>
+  <p class="ficha-sub">Ingresa con tu cuenta para acceder al sistema.</p>
+
+  <div class="campo-grupo">
+    <label for="loginIdentificador">Correo o usuario</label>
+    <input type="text" id="loginIdentificador" required autocomplete="username" placeholder="Ingresa tu acceso">
+  </div>
+
+  <div class="campo-grupo">
+    <label for="loginPassword">Contraseña</label>
+    <input type="password" id="loginPassword" required autocomplete="current-password" placeholder="••••••••">
+  </div>
+
+  <button type="submit" class="btn-principal">Entrar</button>
+  <div id="estadoLoginMsg" class="ficha-sub" style="margin-top:0.5rem;"></div>
+</form>
+
+          <form id="formRegistroCliente" class="form-cita">
+            <h2>Registro de Cuenta</h2>
+            <p class="ficha-sub">¿Aún no tienes cuenta? Regístrate para guardar tus datos de contacto y citas.</p>
+
+            <div class="campo-grupo">
+              <label for="regNombre">Nombre completo</label>
+              <input type="text" id="regNombre" required placeholder="Tu nombre">
+            </div>
+
+            <div class="campo-grupo">
+              <label for="regCorreo">Correo electrónico</label>
+              <input type="email" id="regCorreo" required placeholder="correo@ejemplo.com">
+            </div>
+
+            <div class="campo-grupo">
+              <label for="regTelefono">Teléfono (10 dígitos)</label>
+              <input type="tel" id="regTelefono" required placeholder="5512345678">
+            </div>
+
+            <div class="campo-grupo">
+              <label for="regPassword">Contraseña</label>
+              <input type="password" id="regPassword" required minlength="6" placeholder="Mínimo 6 caracteres">
+            </div>
+
+            <button type="submit" class="btn-secundario">Crear cuenta</button>
+            <div id="estadoRegistroMsg" class="ficha-sub" style="margin-top:0.5rem;"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISTA 5: PANEL ADMINISTRADOR (Estatus / Baja de vehículos) -->
+    <section id="vistaAdmin" class="vista-seccion">
+      <div class="panel-filtros">
+        <h2>Panel de Administración — Control de Inventario</h2>
+        <p class="ficha-sub" style="margin-bottom:1rem;">
+          Cambia el estatus de los vehículos (<strong>Disponible</strong>, <strong>Vendido</strong>, <strong>En reparación</strong>) o dales de baja del catálogo visible.
+        </p>
+        <div id="tablaAdminAutos" class="contenedor-tabla-admin"></div>
+      </div>
+    </section>
+
+    <aside class="aviso-legal">
+      <strong>Aviso importante:</strong> Los precios, especificaciones y disponibilidad de los vehículos están sujetos a cambios sin previo aviso. Los costos mostrados son de carácter informativo y pueden variar en función de las condiciones mecánicas, estéticas, equipamiento adicional o acuerdos directos al momento de la negociación. Asimismo, no incluyen trámites vehiculares, gestoría ni seguros salvo que se indique lo contrario en el contrato final.
+    </aside>
+  </main>
+
+  <!-- Modal de Vehículo -->
+  <div id="modalAuto" class="modal-overlay" aria-hidden="true">
+    <div class="modal-contenido" role="dialog" aria-modal="true">
+      <button type="button" id="btnCerrarModal" class="btn-cerrar-modal" aria-label="Cerrar modal">✕</button>
+
+      <div class="modal-galeria">
+        <img id="modalImgPrincipal" src="img/FordFiesta.jpg" alt="Vehículo seleccionado">
+        <div id="modalMiniaturas" class="modal-miniaturas"></div>
+      </div>
+
+      <div class="modal-panel">
+        <div class="modal-tabs" role="tablist">
+          <button type="button" class="tab-modal activa" data-tab="resumen">Ficha técnica</button>
+          <button type="button" class="tab-modal" data-tab="dictamen">Dictamen / PDF</button>
+          <button type="button" class="tab-modal" data-tab="cita">Agendar cita</button>
+        </div>
+        <div id="contenidoPestana" class="contenido-pestana"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="pie-sitio">
+    <p><strong>Contacto Directo:</strong> contacto@autosrivera.mx | +52 55 1756 5799 | Ecatepec de Morelos, Estado de México</p>
+    <p>© 2026 Autos Rivera. Todos los derechos reservados.</p>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
