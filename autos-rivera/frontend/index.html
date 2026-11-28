@@ -60,6 +60,20 @@
         </div>
       </div>
 
+      <!-- Carrusel de unidades disponibles (se llena solo desde js/carrusel.js) -->
+      <section id="carruselInicio" class="carrusel oculto" aria-roledescription="carrusel" aria-label="Unidades disponibles">
+        <div class="carrusel-cabecera">
+          <h3>Disponibles ahora</h3>
+          <div class="carrusel-controles">
+            <button type="button" class="carrusel-btn" id="carruselPausa" aria-label="Pausar carrusel" aria-pressed="false">❚❚</button>
+            <button type="button" class="carrusel-btn" id="carruselPrev" aria-label="Vehículos anteriores">←</button>
+            <button type="button" class="carrusel-btn" id="carruselNext" aria-label="Vehículos siguientes">→</button>
+          </div>
+        </div>
+        <div class="carrusel-pista" id="carruselPista" tabindex="0"></div>
+        <div class="carrusel-progreso" aria-hidden="true"><span id="carruselBarra"></span></div>
+      </section>
+
       <div class="grid-resumen-inicio">
         <article class="caja-info">
           <h3>Ficha y Dictamen Listos</h3>
@@ -338,5 +352,6 @@
 
   <script src="js/api.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/carrusel.js"></script>
 </body>
 </html>
